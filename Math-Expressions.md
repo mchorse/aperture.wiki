@@ -8,7 +8,7 @@ Thanks to the math modifier, you can apply math equations to camera fixtures. Th
 * Operators – addition, subtraction, etc.
 * Variables
 * Groups – a pair of parenthesis which groups calculation
-* Functions – a unit that accepts zero or more inputs and returns output
+* Functions – a unit that accepts zero or more inputs (arguments) and returns an output
 
 Example of a math expression:
 
@@ -27,6 +27,7 @@ Constant values need no explanation, but other elements do.
 Math expression supports following operators:
 
 |Representation|Precendence value|Description|
+|--------------|-----------------|-----------|
 |`+`|1|Addition operator|
 |`-`|1|Subtraction operator|
 |`*`|2|Multiplication operator|
