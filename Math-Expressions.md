@@ -35,7 +35,22 @@ Math expression supports following operators:
 |`%`|2|Modulo operator, which is also known as remainder of division (i.e. `21 % 5 = 1`)|
 |`^`|3|Power operator (i.e. `2^4 = 2 * 2 * 2 * 2`, `4^0.5 = sqrt(4) = 2`)|
 
-Besides their own operations, operators are also affect the order of calculations. Every operator has its own value of precendence. If the value is greater, than that operator is getting calculated beforehand of previous operator, otherwise the previous operator gets executed first.
+Besides their own operations, operators also affect the order of calculations. Every operator has its own value of precendence. During the operator comparison, if the precendence value of right operator is greater, then right operator is getting calculated before left operator, otherwise left operator gets executed before right.
+
+Here is an example of how it works. For better comprehension, the end result is getting grouped. An example of right operator having greater precendence value:
+
+    1 + 2 * 3 =
+    (1 + (2 * 3))
+
+An example of left operator having greater precendence value:
+
+    1 * 2 + 3 = 
+    ((1 * 2) + 3)
+
+And finally, an example of both operators having same precendence value:
+
+    1 + 2 + 3=
+    ((1 + 2) + 3)
 
 ## Variables
 
