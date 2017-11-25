@@ -39,63 +39,68 @@ Besides their own operations, operators also affect the order of calculations. E
 
 Here is an example of how it works. For better comprehension, the end result is getting grouped. An example of right operator having greater precendence value:
 
-    1 + 2 * 3 =
+    1 + 2 * 3
+      =
     (1 + (2 * 3))
 
 An example of left operator having greater precendence value:
 
-    1 * 2 + 3 = 
+    1 * 2 + 3
+      =
     ((1 * 2) + 3)
 
 And finally, an example of both operators having same precendence value:
 
-    1 + 2 + 3=
+    1 + 2 + 3
+      = 
     ((1 + 2) + 3)
 
 ## Variables
 
-Variables allow you to use some values passed by the math modifier. Here is the list of supported variables for math modifier.
+Variables allow you to use some values passed by the math modifier. Here is the list of supported variables within math modifier.
 
-#### General variables
+### General variables
 
 * `PI` – Pi (π)
 * `E` – Euler's number
 
-#### Input
+### Input
 
-These variables are directly taken from fixture's results.
+These variables are directly taken from fixture's result.
 
-* `x` – X coordinate of camera's position
-* `y` – Y coordinate of camera's position
-* `z` – Z coordinate of camera's position
-* `yaw` – camera's yaw
-* `pitch` – camera's pitch
-* `roll` – camera's roll
-* `fov` – camera's Field-Of-View
-* `value` – this variable is takes whatever value is currently getting processed based on the toggle bar under math expression field. For example, if in math modifier, `Yaw` and `Pitch` is toggled, `value` variable will become first `yaw`, and then `pitch` (consequently).
+* `x` – X coordinate of camera's position.
+* `y` – Y coordinate of camera's position.
+* `z` – Z coordinate of camera's position.
+* `yaw` – camera's yaw.
+* `pitch` – camera's pitch.
+* `roll` – camera's roll.
+* `fov` – camera's Field-Of-View.
+* `value` – this variable is takes whatever value is currently getting processed, based on the toggle bar under math expression textfield. For example, if in math modifier, `Yaw` and `Pitch` are toggled, `value` variable will become first `yaw`, and then `pitch` (consequently).
 
-#### Time and progress
+### Time and progress
 
-These variables below are signifies how far into fixture's playback.
+These variables below signify of how far the camera playback into the camera profile.
 
-* `t` – how many ticks passed since beginning of camera playback
-* `o` – how many ticks passed since current camera fixture
-* `d` – how long (in ticks) current camera fixture is
-* `pt` – partial tick, basically how far rendering into the update tick (from `0.0` to `1.0`). This variable is needed for interpolation (and smoothing)
-* `p` – sum of `t` and `pt` variables
+* `t` – how many ticks passed since beginning of camera playback.
+* `o` – how many ticks passed since current camera fixture.
+* `d` – how long (in ticks) current camera fixture is.
+* `pt` – partial tick, basically how far rendering into the update tick (from `0.0` to `1.0`). This variable is needed for interpolation (and smoothing).
+* `p` – sum of `t` and `pt` variables.
 
 ## Groups
 
-Groups are quite simple, they're just giving higher calculation precendence over other operators, so if you need to isolate some calculation, you can use group your calculations.
+Groups are quite simple, they're grouping the calculation and giving that expression a higher precendence value over other operators, so if you need to isolate some calculation, you can group your calculations.
 
 ## Functions
 
 With usage of functions you can process variables or constant values into something else. Math modifier supports following functions:
 
-* `abs(x)` – absolute value function, basically always returns a positive `x`.
-* `clamps(x,min,max)` – limits `x` between `min` and `max`.
-* `cos(x)` – cosine of `x`
-* `floor(x)` – rounds `x` to bottom (i.e. removing numbers after floating point). Using `floor(x)` you can derive `round(x) = floort(x + 0.5)` and `ceil(x) = floor(x + 1)`.
-* `sin(x)` – sine of `x`
+|Name|Description|
+|----|-----------|
+|`abs(x)`|Absolute value function, basically always returns a positive `x`.|
+|`clamps(x,min,max)`|Limits `x` between `min` and `max`.|
+|`cos(x)`|Cosine of `x`|
+|`floor(x)`|Rounds `x` to bottom (i.e. removing numbers after floating| point). Using `floor(x)` you can derive `round(x) = floort(x + 0.5)` and `ceil(x) = floor(x + 1)`.|
+|`sin(x)`|Sine of `x`|
 
 If you have any suggestions for variables or functions, feel free to create an issue describing a list of variables/functions you want to be added to math expressions.
