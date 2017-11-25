@@ -1,0 +1,85 @@
+This page describes construction of math expressions for math modifier.
+
+# Math
+
+Thanks to the math modifier, you can apply math equations to camera fixtures. The syntax of those math equations are quite simple. Math equations constist out of following elements:
+
+* Constant values – `1`, `2`, `0.5`, `-10.32` or any other number
+* Operators – addition, subtraction, etc.
+* Variables
+* Groups – a pair of parenthesis which groups calculation
+* Functions – a unit that accepts zero or more inputs and returns output
+
+Example of a math expression:
+
+    value + sin((t + pt) / 20) * 0.5
+
+* `20` and `0.5` are constant values
+* `+`, `/` and `*` are operators
+* `value`, `t` and `pt` are variables
+* `(t + pt)` is a group
+* `sin(...)` is a function
+
+Constant values need no explanation, but other elements do.
+
+## Operators
+
+Math expression supports following operators:
+
+|Representation|Precendence value|Description|
+|`+`|1|Addition operator|
+|`-`|1|Subtraction operator|
+|`*`|2|Multiplication operator|
+|`/`|2|Division operator|
+|`%`|2|Modulo operator, which is also known as remainder of division (i.e. `21 % 5 = 1`)|
+|`^`|3|Power operator (i.e. `2^4 = 2 * 2 * 2 * 2`, `4^0.5 = sqrt(4) = 2`)|
+
+Besides their own operations, operators are also affect the order of calculations. Every operator has its own value of precendence. If the value is greater, than that operator is getting calculated beforehand of previous operator, otherwise the previous operator gets executed first.
+
+## Variables
+
+Variables allow you to use some values passed by the math modifier. Here is the list of supported variables for math modifier.
+
+#### General variables
+
+* `PI` – Pi (π)
+* `E` – Euler's number
+
+#### Input
+
+These variables are directly taken from fixture's results.
+
+* `x` – X coordinate of camera's position
+* `y` – Y coordinate of camera's position
+* `z` – Z coordinate of camera's position
+* `yaw` – camera's yaw
+* `pitch` – camera's pitch
+* `roll` – camera's roll
+* `fov` – camera's Field-Of-View
+* `value` – this variable is takes whatever value is currently getting processed based on the toggle bar under math expression field. For example, if in math modifier, `Yaw` and `Pitch` is toggled, `value` variable will become first `yaw`, and then `pitch` (consequently).
+
+#### Time and progress
+
+These variables below are signifies how far into fixture's playback.
+
+* `t` – how many ticks passed since beginning of camera playback
+* `o` – how many ticks passed since current camera fixture
+* `d` – how long (in ticks) current camera fixture is
+* `pt` – partial tick, basically how far rendering into the update tick (from `0.0` to `1.0`). This variable is needed for interpolation (and smoothing)
+* `p` – sum of `t` and `pt` variables
+
+## Groups
+
+Groups are quite simple, they're just giving higher calculation precendence over other operators, so if you need to isolate some calculation, you can use group your calculations.
+
+## Functions
+
+With usage of functions you can process variables or constant values into something else. Math modifier supports following functions:
+
+* `abs(x)` – absolute value function, basically always returns a positive `x`.
+* `clamps(x,min,max)` – limits `x` between `min` and `max`.
+* `cos(x)` – cosine of `x`
+* `floor(x)` – rounds `x` to bottom (i.e. removing numbers after floating point). Using `floor(x)` you can derive `round(x) = floort(x + 0.5)` and `ceil(x) = floor(x + 1)`.
+* `sin(x)` – sine of `x`
+
+If you have any suggestions for variables or functions, feel free to create an issue describing a list of variables/functions you want to be added to math expressions.
