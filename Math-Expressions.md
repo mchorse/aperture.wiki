@@ -100,7 +100,7 @@ With usage of functions you can process variables or constant values into someth
 |`abs(x)`|Absolute value function, basically always returns a positive `x`.|
 |`clamps(x,min,max)`|Limits `x` between `min` and `max`.|
 |`cos(x)`|Cosine of `x`|
-|`floor(x)`|Rounds `x` to bottom (i.e. removing numbers after floating| point). Using `floor(x)` you can derive `round(x) = floort(x + 0.5)` and `ceil(x) = floor(x + 1)`.|
+|`floor(x)`|Rounds `x` to bottom (i.e. removing numbers after floating point). Using `floor(x)` you can derive `round(x) = floort(x + 0.5)` and `ceil(x) = floor(x + 1)`.|
 |`sin(x)`|Sine of `x`|
 
 If you have any suggestions for variables or functions, feel free to create an issue describing a list of variables/functions you want to be added to math expressions.
