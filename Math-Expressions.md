@@ -102,6 +102,8 @@ With usage of functions you can process variables or constant values into someth
 |`cos(x)`|Cosine of `x`|
 |`floor(x)`|Rounds `x` to bottom (i.e. removing numbers after floating point). Using `floor(x)` you can derive `round(x) = floort(x + 0.5)` and `ceil(x) = floor(x + 1)`.|
 |`sin(x)`|Sine of `x`|
-|`random([range/start],[end],[seed])`|Returns a random number. If no arguments were provided, it will return a random number between `0` and `1` every time. With `range/start` argument passed, it will return a value between `0` and `range/start`. If `range/start` and `end` arguments were passed, a random value between `range/start` and `end` will be returned. Finally, if all arguments were provided, then a seeded (meaning for every seed there will be the same random number) random value will be returned between `range/start` and `end`. `seed` accepts only integer (`long`) values, so make sure to multiply `seed` by 10 of any power (`10^2`, `10^3`, etc.) to get more rapid random results if you use variables such as `p`.|
+|`random([range/start],[end],[seed])`|Returns a random number. If no arguments were provided, it will return a random number between `0` and `1` every time. With `range/start` argument passed, it will return a value between `0` and `range/start`. If `range/start` and `end` arguments were passed, a random value between `range/start` and `end` will be returned. 
+
+Finally, if all arguments were provided, then a seeded (meaning for every seed there will be the same random number) random value will be returned between `range/start` and `end`. `seed` accepts only integer (`long`) values, so make sure to multiply `seed` by 10 of any power (`10^2`, `10^3`, etc.) to get more rapid random results if you use variables such as `p`.|
 
 If you have any suggestions for variables or functions, feel free to create an issue describing a list of variables/functions you want to be added to math expressions.
