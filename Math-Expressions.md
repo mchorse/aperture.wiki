@@ -159,3 +159,45 @@ All arguments in `random()` function are optional, so there are four scenarios o
 * If `range/start` argument passed, it will return a value between `0` and `range/start`. 
 * If `range/start` and `end` arguments were passed, a random value between `range/start` and `end` will be returned. 
 * Finally, if all arguments were provided, then a seeded (meaning for every seed there will be the same random number) random value will be returned between `range/start` and `end`. `seed` accepts only integer (`long`) values, so make sure to multiply `seed` by 10 of any power (`10^2`, `10^3`, etc.) to get more rapid random results if you use variables such as `p`.
+
+## Examples
+
+### Random camera shake
+
+```js
+value + random(-2.5, 2.5)
+```
+
+Apply this math expression on Yaw and Pitch (toggle those), and you'll get a random shake, instead of smooth shake provided by shake modifier. `-2.5` and `2.5` here are how much it would shake by yaw and pitch.
+
+If you want it to be consistent every time after playback, i.e. still random, but reproduce the same randomness, change to following math expression:
+
+```js
+value + random(-2.5, 2.5, (value + p) * 100000)
+```
+
+Where `(value + p) * 100000` is the `[seed]` of random function which allows to make it more consistent.
+
+### Limiting camera angles
+
+Let's say you have a path, and you don't want the camera turn past 90 degrees on Yaw. You can use following math expression to limit the yaw in that direction:
+
+```js
+min(value, 90)
+```
+
+This expression will use minimum function to yield a lower value, if `value` is more than `90`, the function will return `90`. Make sure to enable "Display position" property to figure out actual values of your yaw, as they will get normalized.
+
+### Circular movement without circular fixture
+
+Let's say you want to add circular movement to your path fixture, however, you can't use both circular and path fixtures together. You need to add two math modifiers with following expressions:
+
+```js
+/* This first expression is for X */
+value + cos(p / 20) * 10
+
+/* This first expression is for Z */
+value + sin(p / 20) * 10
+```
+
+Where `/ 20` determines the speed of circular movement, the higher the value, the slower it revolves around the circle and `10` is the radius of the circle.
